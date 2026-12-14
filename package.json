@@ -1,10 +1,12 @@
 {
 	"name": "pi-agents-md-tracker",
-	"version": "0.2.4",
-	"description": "自动创建并跟踪 AGENTS.md 项目状态：无文件时自动建骨架，超大提醒精简，自动注入维护规则与 subagent 规则",
+	"version": "0.5.0",
+	"type": "module",
+	"description": "仅在项目根目录创建精简 AGENTS.md，支持手动 /init 和单文件 24 KiB 软提醒",
 	"repository": "git@github.com:SomeTestZero/pi-agents-md-tracker.git",
 	"license": "MIT",
 	"pi": {
-		"extensions": ["./index.ts"]
+		"extensions": ["./index.ts"],
+		"prompts": ["./prompts"]
 	}
 }
