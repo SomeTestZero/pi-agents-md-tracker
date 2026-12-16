@@ -36,8 +36,10 @@ test('first session sees exactly the file; reopen never rewrites or duplicates i
   const first = start(cwd);
   const content = readFileSync(path, 'utf8');
   assert.match(content, /^# AGENTS.md/);
-  assert.match(content, /本文件维护规则/);
-  assert.doesNotMatch(content, /\$@|用户补充|待补充|agents-md-tracker|subagent/i);
+  assert.match(content, /^## 任务委派$/m);
+  assert.match(content, /`subagent`/);
+  assert.match(content, /^## 本文件维护规则$/m);
+  assert.doesNotMatch(content, /\$@|用户补充|待补充|agents-md-tracker/i);
   const file = { path, content };
   assert.deepEqual(first.turn(), [file]);
   assert.deepEqual(first.turn(), [file]);
